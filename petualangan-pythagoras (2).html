@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="id"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Petualangan Pythagoras</title>
+<meta name="claude:search" content="Media belajar teorema Pythagoras untuk kelas VIII. Siswa menggeser sisi segitiga, melihat persegi di tiap sisi, mempelajari contoh, lalu bermain game berburu harta karun bertema laut dengan nyawa, skor, dan petunjuk.">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#e6f4f4;--card:#fff;--ink:#0d3b4c;--line:#b9dcdc;--a:#ff6b57;--b:#1b9aaa;--c:#f4b400;--ok:#1d8a4e;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#082430;--card:#103645;--ink:#e9f7f5;--line:#245466;--ok:#5fd693;color-scheme:dark}}
+:root[data-theme=dark]{--bg:#082430;--card:#103645;--ink:#e9f7f5;--line:#245466;--ok:#5fd693;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg) linear-gradient(var(--line) 1px,transparent 1px) 0 0/28px 28px;background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);color:var(--ink);font:16px/1.55 Nunito,sans-serif}
+main{max-width:760px;margin:auto;padding:20px 14px}
+h1,h2,h3{font-family:'Baloo 2',sans-serif;line-height:1.15;margin:0 0 10px}
+h1{font-size:clamp(2rem,8vw,3.2rem)}
+nav{display:flex;gap:8px;margin:14px 0}
+button{font:700 1rem Nunito,sans-serif;color:var(--ink);background:var(--card);border:2px solid var(--ink);border-radius:12px;padding:10px 14px;cursor:pointer;box-shadow:0 3px 0 var(--ink)}
+button:active{transform:translateY(3px);box-shadow:none}
+button:focus-visible,input:focus-visible{outline:3px solid var(--a);outline-offset:3px}
+button[aria-pressed=true],.go{background:var(--c);color:#0d3b4c}
+button:disabled{cursor:default}
+nav button{flex:1}
+section{background:var(--card);border:2px solid var(--ink);border-radius:18px;padding:18px;margin-bottom:14px}
+svg{display:block;width:100%;max-height:380px}
+input[type=range]{width:100%;accent-color:var(--b)}
+.big{font:800 clamp(1.2rem,5vw,1.6rem) 'Baloo 2';text-align:center}
+.A{color:var(--a)}.B{color:var(--b)}
+.row{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.opt{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0}
+.opt .benar{background:#5fd693;color:#06331b}.opt .salah{background:#ff9d90;color:#4a0e06}
+#map{position:relative;height:40px;border-bottom:4px dashed var(--b);margin:6px 24px 14px 0;font-size:28px}
+#ship{position:absolute;left:0;transition:left .6s}
+#chest{position:absolute;right:-24px}
+[hidden]{display:none!important}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head><body><main>
+<h1>Petualangan Pythagoras 🏴‍☠️</h1>
+<p>Kuasai rahasia segitiga siku-siku, lalu temukan harta karunnya!</p>
+<nav>
+<button data-t="lab" aria-pressed="true">🔬 Jelajah</button>
+<button data-t="mat" aria-pressed="false">📘 Materi</button>
+<button data-t="game" aria-pressed="false">🎮 Game</button>
+</nav>
+
+<div id="lab"><section>
+<h2>Geser sisinya, amati perseginya</h2>
+<svg id="fig" role="img" aria-label="Segitiga siku-siku dengan persegi pada ketiga sisinya"></svg>
+<label class="A"><b>Sisi a = <span id="va"></span></b><input type="range" id="a" min="3" max="12" value="3"></label>
+<label class="B"><b>Sisi b = <span id="vb"></span></b><input type="range" id="b" min="3" max="12" value="4"></label>
+<p class="big" id="eq" aria-live="polite"></p>
+<p id="note" style="text-align:center"></p>
+</section>
+<section><h3>Tantangan diskusi</h3>
+<p>1. Cari dua pasang a dan b yang membuat c bilangan bulat.<br>2. Jika a dan b sama-sama dikali 2, apa yang terjadi pada c?<br>3. Bandingkan a + b dengan c. Mana yang selalu lebih besar?</p></section></div>
+
+<div id="mat" hidden>
+<section><h2>Teorema Pythagoras</h2>
+<p>Pada segitiga <b>siku-siku</b>, kuadrat sisi miring (hipotenusa) sama dengan jumlah kuadrat kedua sisi lainnya. Sisi miring selalu berada di depan sudut siku-siku dan paling panjang.</p>
+<p class="big">c² = a² + b²<br>a² = c² − b²<br>b² = c² − a²</p></section>
+<section><h3>Contoh: tangga dan tembok</h3>
+<p>Tangga 10 m bersandar di tembok. Kaki tangga berjarak 6 m dari tembok. Berapa tinggi yang dicapai?</p>
+<details><summary><b>Lihat penyelesaian</b></summary><p>t² = 10² − 6² = 100 − 36 = 64<br>t = √64 = <b>8 m</b></p></details></section>
+<section><h3>Siku-siku, lancip, atau tumpul?</h3>
+<p>Misalkan c sisi terpanjang.<br>c² = a² + b² → siku-siku<br>c² &lt; a² + b² → lancip<br>c² &gt; a² + b² → tumpul</p>
+<h3>Tripel Pythagoras</h3>
+<p>(3, 4, 5), (5, 12, 13), (7, 24, 25), (8, 15, 17), (9, 40, 41), beserta kelipatannya.</p></section></div>
+
+<div id="game" hidden><section>
+<div id="start">
+<h2>Berburu Harta Karun</h2>
+<p>Jawab 10 tantangan untuk berlayar sampai ke peti harta. Kamu punya 3 nyawa. Jawaban cepat dan beruntun memberi bonus poin. Siapkan kertas untuk menghitung!</p>
+<button class="go" id="mulai">Mulai berlayar</button>
+</div>
+<div id="play" hidden>
+<div class="row"><b id="hp"></b><b id="time"></b><b id="score"></b></div>
+<div id="map"><span id="ship">⛵</span><span id="chest">💰</span></div>
+<h3 id="q"></h3>
+<div class="opt" id="opt"></div>
+<button id="hintBtn">💡 Petunjuk (−30 poin)</button>
+<p id="fb" aria-live="polite"></p>
+<button class="go" id="next" hidden>Lanjut</button>
+</div>
+<div id="end" hidden><h2 id="et"></h2><p class="big" id="es"></p><p id="ed"></p><button class="go" id="again">Main lagi</button></div>
+</section></div>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+document.querySelectorAll('nav button').forEach(n=>n.onclick=()=>document.querySelectorAll('nav button').forEach(x=>{x.setAttribute('aria-pressed',x===n);$(x.dataset.t).hidden=x!==n}));
+
+function draw(){
+ const a=+$('a').value,b=+$('b').value,c2=a*a+b*b,c=Math.sqrt(c2),s=10;
+ const A=a*s,B=b*s;
+ const poly=(p,f)=>`<polygon points="${p}" fill="${f}" stroke="var(--ink)" stroke-width="1"/>`;
+ let g='';
+ for(let i=1;i<a;i++)g+=`M${i*s} 0v${A}M0 ${i*s}h${A}`;
+ for(let i=1;i<b;i++)g+=`M${-B+i*s} ${-B}v${B}M${-B} ${-i*s}h${B}`;
+ const t=(x,y,v)=>`<text x="${x}" y="${y}" text-anchor="middle" font-weight="700" font-size="${Math.max(a,b)+5}" fill="#0d3b4c">${v}</text>`;
+ $('fig').setAttribute('viewBox',`${-B-5} ${-B-A-5} ${A+2*B+10} ${B+2*A+10}`);
+ $('fig').innerHTML=poly(`0,0 ${A},0 ${A},${A} 0,${A}`,'#ff8a7a')+poly(`0,0 ${-B},0 ${-B},${-B} 0,${-B}`,'#5cc8d4')+poly(`0,${-B} ${A},0 ${A+B},${-A} ${B},${-B-A}`,'#ffd34d')+`<path d="${g}" stroke="#0d3b4c" opacity=".25" fill="none"/>`+poly(`0,0 ${A},0 0,${-B}`,'var(--card)')+`<path d="M0 -7h7v7" fill="none" stroke="var(--ink)"/>`+t(A/2,A/2+4,'a² = '+a*a)+t(-B/2,-B/2+4,'b² = '+b*b)+t((A+B)/2,-(A+B)/2+4,'c² = '+c2);
+ $('va').textContent=a;$('vb').textContent=b;
+ const bulat=Number.isInteger(c);
+ $('eq').innerHTML=`<span class="A">${a}²</span> + <span class="B">${b}²</span> = ${c2}, jadi c ${bulat?'= '+c:'= √'+c2+' ≈ '+c.toFixed(2).replace('.',',')}`;
+ $('note').textContent=bulat?`🎉 Kamu menemukan tripel Pythagoras (${a}, ${b}, ${c})!`:'Luas persegi kuning = luas merah + luas biru.';
+}
+$('a').oninput=$('b').oninput=draw;draw();
+
+const acak=n=>Math.floor(Math.random()*n);
+const kocok=x=>{for(let i=x.length-1;i>0;i--){const j=acak(i+1);[x[i],x[j]]=[x[j],x[i]]}return x};
+function soal(i){
+ const T=[[3,4,5],[5,12,13],[8,15,17],[7,24,25]][acak(i<4?2:4)],k=1+acak(i<4?3:2),[a,b,c]=T.map(v=>v*k);
+ const P='Gunakan c² = a² + b². ',M='Sisi tegak² = sisi miring² − sisi lain². ';
+ const num=(q,j,h,p)=>{const o=new Set([j]);kocok([j+1,j-1,j+2,j-2,j+3,j+k*4]).forEach(v=>{if(v>0&&o.size<4)o.add(v)});return{q,o:kocok([...o]),j,h,p}};
+ const list=[
+ ()=>num(`Sisi siku-siku ${a} cm dan ${b} cm. Panjang sisi miringnya? (cm)`,c,P,`√(${a*a} + ${b*b}) = √${c*c} = ${c}`),
+ ()=>num(`Sisi miring ${c} cm, salah satu sisi ${a} cm. Sisi lainnya? (cm)`,b,M,`√(${c*c} − ${a*a}) = √${b*b} = ${b}`),
+ ()=>num(`🪜 Tangga ${c} dm bersandar di tembok. Kakinya ${a} dm dari tembok. Tinggi ujung tangga? (dm)`,b,'Tangga adalah sisi miring. '+M,`√(${c*c} − ${a*a}) = ${b}`),
+ ()=>num(`⛵ Kapal berlayar ${a} km ke timur, lalu ${b} km ke utara. Jarak lurus dari titik awal? (km)`,c,'Timur dan utara saling tegak lurus. '+P,`√(${a*a} + ${b*b}) = ${c}`),
+ ()=>num(`📺 Layar persegi panjang berukuran ${b} × ${a} inci. Panjang diagonalnya? (inci)`,c,'Diagonal adalah sisi miring. '+P,`√(${b*b} + ${a*a}) = ${c}`),
+ ()=>{const d=[-1,0,1][acak(3)],z=c+d,j=d==0?'Siku-siku':d<0?'Lancip':'Tumpul';return{q:`Segitiga bersisi ${a}, ${b}, dan ${z} termasuk segitiga…`,o:['Siku-siku','Lancip','Tumpul','Sama sisi'],j,h:'Bandingkan kuadrat sisi terpanjang dengan jumlah kuadrat dua sisi lain.',p:`${z}² = ${z*z}, sedangkan ${a}² + ${b}² = ${c*c}`}}];
+ return list[[0,0,1,1,5,2,3,4,5,2][i]]();
+}
+let n,hp,skor,beruntun,benar,sisa,jam,s,hinted;
+function mulai(){n=skor=beruntun=benar=0;hp=3;$('start').hidden=$('end').hidden=true;$('play').hidden=false;tampil()}
+function status(){$('hp').textContent='❤️'.repeat(hp)+'🖤'.repeat(3-hp);$('score').textContent=`⭐ ${skor}  🔥 ${beruntun}`;$('ship').style.left=benar*9+'%'}
+function tampil(){
+ s=soal(n);hinted=false;sisa=60;status();
+ $('q').textContent=`${n+1}/10. ${s.q}`;$('fb').textContent='';$('next').hidden=true;$('hintBtn').disabled=false;
+ $('opt').replaceChildren(...s.o.map(v=>{const e=document.createElement('button');e.textContent=v;e.onclick=()=>jawab(v,e);return e}));
+ clearInterval(jam);$('time').textContent='⏱ 60';
+ jam=setInterval(()=>{$('time').textContent='⏱ '+--sisa;if(sisa<=0)jawab(null)},1000);
+}
+function jawab(v,e){
+ clearInterval(jam);const ok=v===s.j;
+ [...$('opt').children].forEach(x=>{x.disabled=true;if(x.textContent==s.j)x.classList.add('benar')});
+ $('hintBtn').disabled=true;
+ if(ok){benar++;beruntun++;skor+=100+sisa+beruntun*10-(hinted?30:0)}else{hp--;beruntun=0;if(e)e.classList.add('salah')}
+ status();
+ $('fb').textContent=(ok?'✅ Mantap! ':v===null?'⏰ Waktu habis. ':'❌ Belum tepat. ')+'Pembahasan: '+s.p;
+ $('next').textContent=hp&&n<9?'Lanjut':'Lihat hasil';$('next').hidden=false;
+}
+$('next').onclick=()=>{if(hp&&n<9){n++;tampil()}else{$('play').hidden=true;$('end').hidden=false;
+ $('et').textContent=hp?'🏆 Harta karun ditemukan!':'🌊 Kapalmu karam';
+ $('es').textContent=`${skor} poin, ${benar} jawaban benar`;
+ $('ed').textContent=benar>=9?'Gelar: Kapten Pythagoras.':benar>=7?'Gelar: Navigator Andal.':'Buka tab Materi, lalu berlayar lagi. Kamu pasti bisa!'}};
+$('hintBtn').onclick=()=>{hinted=true;$('fb').textContent='💡 '+s.h;$('hintBtn').disabled=true};
+$('mulai').onclick=$('again').onclick=mulai;
+</script></body></html>
